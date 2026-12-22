@@ -1,3 +1,4 @@
+import { copyText } from "@/lib/clipboard";
 import { useState, useCallback } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
@@ -156,7 +157,7 @@ export default function Home() {
 
   const copyToClipboard = async (text: string) => {
     try {
-      await navigator.clipboard.writeText(text);
+      await copyText(text);
       toast({
         title: "Copied to clipboard!",
         description: "The link has been copied to your clipboard.",
@@ -265,7 +266,7 @@ export default function Home() {
                       <Checkbox
                         id="text-auto-expire"
                         checked={autoExpire}
-                        onCheckedChange={setAutoExpire}
+                        onCheckedChange={(checked) => setAutoExpire(checked === true)}
                       />
                       <label htmlFor="text-auto-expire" className="text-sm text-gray-600">
                         Auto-expire in 30 min

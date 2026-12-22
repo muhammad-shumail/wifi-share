@@ -1,3 +1,4 @@
+import { copyText } from "@/lib/clipboard";
 import { useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
@@ -29,7 +30,7 @@ export default function SharePage() {
 
   const copyToClipboard = async (text: string) => {
     try {
-      await navigator.clipboard.writeText(text);
+      await copyText(text);
       toast({
         title: "Copied to clipboard!",
         description: "The content has been copied to your clipboard.",

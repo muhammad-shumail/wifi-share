@@ -67,7 +67,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         fileSize: null,
         mimeType: null,
         expiresAt,
-        autoExpire: autoExpire || true,
+        autoExpire: Boolean(autoExpire),
       };
 
       const share = await storage.createShare(shareData);
@@ -85,13 +85,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const { autoExpire } = req.body;
+      // Multer reads file names as latin1; browsers send them as UTF-8
+      const fileName = Buffer.from(req.file.originalname, 'latin1').toString('utf8');
       const expiresAt = autoExpire !== 'false' ? Date.now() + (30 * 60 * 1000) : Date.now() + (24 * 60 * 60 * 1000);
 
       const shareData = {
         type: 'file',
-        title: req.file.originalname,
+        title: fileName,
         content: null,
-        fileName: req.file.originalname,
+        fileName,
         filePath: req.file.path,
         fileSize: req.file.size,
         mimeType: req.file.mimetype,
@@ -141,7 +143,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "File no longer exists" });
       }
 
-      res.setHeader('Content-Disposition', `attachment; filename="${share.fileName}"`);
+      // attachment() encodes quotes and non-English characters safely
+      res.attachment(share.fileName || 'download');
       res.setHeader('Content-Type', share.mimeType || 'application/octet-stream');
       
       const fileStream = fs.createReadStream(share.filePath);
