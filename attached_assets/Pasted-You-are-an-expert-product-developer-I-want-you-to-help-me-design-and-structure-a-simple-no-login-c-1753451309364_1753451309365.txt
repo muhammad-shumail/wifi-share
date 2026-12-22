@@ -1,0 +1,57 @@
+You are an expert product developer. I want you to help me design and structure a simple, no-login content and media sharing web app (similar to ssavr.com) but designed for local Wi-Fi network sharing.
+
+🎯 Context:
+The platform is intended for quick sharing of text, images, and files across devices connected to the same Wi-Fi network.
+
+Users can paste text, upload images or files, and instantly generate a local shareable URL.
+
+Content should be accessible via local IP-based URLs (e.g., http://192.168.0.101:3000/share/abc123) without the need for internet/cloud storage.
+
+All shared data is stored temporarily in server memory or local storage and is cleared after a set expiration time (e.g., 30 minutes).
+
+The platform should work without user accounts or authentication, focusing on speed, simplicity, and privacy.
+
+📱 Key User Scenarios:
+Text Sharing (Quick Notes):
+A user writes a note (e.g., Wi-Fi password) and shares it via a link with another device on the same network.
+
+Image/File Sharing (Offline Collaboration):
+A user drags and drops images or files and gets a URL to open them on their phone/tablet without using external cloud services.
+
+Multi-Device Sync:
+In a meeting room, a presenter shares a link for attendees to access files immediately on their own devices.
+
+🧑‍💻 Technical Requirements:
+Build using Next.js or Express.js (Node.js) for local server capability.
+
+Generate unique IDs (nanoid/UUID) for shareable URLs.
+
+Display the device's local IP address for link generation.
+
+Files/images should be temporarily stored in memory or in a /uploads folder.
+
+No cloud dependency — local network-only access.
+
+Simple, responsive frontend (TailwindCSS or plain HTML/CSS).
+
+Optional: QR code generator for links.
+
+⚙️ Functional Features:
+Text and file submission with live preview.
+
+Shareable URL generation (based on local IP).
+
+Auto-expiration of shared content.
+
+Recent shares list (optional) visible on the homepage.
+
+Basic file type/size validation.
+
+🧑‍💼 UX Requirements:
+Clean, minimal interface (like ssavr.com).
+
+Mobile and tablet responsive.
+
+Instant feedback after share (e.g., “Link copied”).
+
+You may add relevant suggestions for security, UX improvements, or offline scenarios to make this more efficient.
