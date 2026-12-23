@@ -1,24 +1,13 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, boolean } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
-import { z } from "zod";
+export interface InsertShare {
+  type: "text" | "file";
+  title: string;
+  content: string | null; // for text shares
+  fileName: string | null; // for file shares
+  filePath: string | null; // for file shares
+  fileSize: number | null; // for file shares
+  mimeType: string | null; // for file shares
+  expiresAt: number; // timestamp in milliseconds
+  autoExpire: boolean;
+}
 
-export const shares = pgTable("shares", {
-  id: varchar("id").primaryKey(),
-  type: varchar("type").notNull(), // 'text' or 'file'
-  title: text("title").notNull(),
-  content: text("content"), // for text shares
-  fileName: text("file_name"), // for file shares
-  filePath: text("file_path"), // for file shares
-  fileSize: integer("file_size"), // for file shares
-  mimeType: text("mime_type"), // for file shares
-  expiresAt: integer("expires_at").notNull(), // timestamp
-  autoExpire: boolean("auto_expire").default(true),
-});
-
-export const insertShareSchema = createInsertSchema(shares).omit({
-  id: true,
-});
-
-export type InsertShare = z.infer<typeof insertShareSchema>;
-export type Share = typeof shares.$inferSelect;
+export type Share = InsertShare & { id: string };

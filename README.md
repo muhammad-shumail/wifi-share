@@ -29,6 +29,7 @@ Production build:
 ```bash
 npm run build
 npm start
+npm test      # builds, then runs the API tests
 ```
 
 ## Notes

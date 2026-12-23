@@ -1,6 +1,5 @@
 import { type Share, type InsertShare } from "@shared/schema";
-import { randomUUID } from "crypto";
-import { nanoid } from "nanoid";
+import { randomBytes } from "crypto";
 import { rm } from "fs/promises";
 
 export interface IStorage {
@@ -25,18 +24,8 @@ export class MemStorage implements IStorage {
   }
 
   async createShare(insertShare: InsertShare): Promise<Share> {
-    const id = nanoid(8);
-    const share: Share = { 
-      ...insertShare, 
-      id,
-      content: insertShare.content ?? null,
-      autoExpire: insertShare.autoExpire ?? true,
-      fileName: insertShare.fileName ?? null,
-      filePath: insertShare.filePath ?? null,
-      fileSize: insertShare.fileSize ?? null,
-      mimeType: insertShare.mimeType ?? null,
-      expiresAt: insertShare.expiresAt || Date.now() + (30 * 60 * 1000) // 30 minutes default
-    };
+    const id = randomBytes(6).toString("base64url"); // 8 URL-safe characters
+    const share: Share = { ...insertShare, id };
     this.shares.set(id, share);
     return share;
   }

@@ -1,7 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertShareSchema } from "@shared/schema";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
@@ -52,14 +51,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { content, title, autoExpire } = req.body;
       
-      if (!content || !title) {
+      if (typeof content !== "string" || typeof title !== "string" || !content || !title) {
         return res.status(400).json({ message: "Content and title are required" });
       }
 
       const expiresAt = autoExpire ? Date.now() + (30 * 60 * 1000) : Date.now() + (24 * 60 * 60 * 1000);
       
       const shareData = {
-        type: 'text',
+        type: 'text' as const,
         title,
         content,
         fileName: null,
@@ -90,7 +89,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const expiresAt = autoExpire !== 'false' ? Date.now() + (30 * 60 * 1000) : Date.now() + (24 * 60 * 60 * 1000);
 
       const shareData = {
-        type: 'file',
+        type: 'file' as const,
         title: fileName,
         content: null,
         fileName,
@@ -143,6 +142,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "File no longer exists" });
       }
 
+      res.setHeader('X-Content-Type-Options', 'nosniff');
       // attachment() encodes quotes and non-English characters safely
       res.attachment(share.fileName || 'download');
       res.setHeader('Content-Type', share.mimeType || 'application/octet-stream');
